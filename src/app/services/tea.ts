@@ -14,9 +14,9 @@ export class Tea {
 
 // private baseUrl = 'http://192.168.1.10:5000';
 
-private apiUrl = 'https://tea-shop-backend.onrender.com/api';
+private apiUrl = 'https://tea-shop-backend-6shi.onrender.com/api';
 
-private baseUrl = 'https://tea-shop-backend.onrender.com';
+private baseUrl = 'https://tea-shop-backend-6shi.onrender.com';
   private auth = inject(Auth);
 
 private authHeaders(): HttpHeaders {

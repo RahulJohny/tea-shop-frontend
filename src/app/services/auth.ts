@@ -11,7 +11,8 @@ export class Auth {
   private platformId = inject(PLATFORM_ID);
 
   // private api = 'http://localhost:5000/api/auth';
-  private api = 'https://tea-shop-backend.onrender.com/api/admin';
+  // private api = 'https://tea-shop-backend.onrender.com/api/admin';
+  private api = 'https://tea-shop-backend-6shi.onrender.com/api/auth';
 
   login(data: any) {
 
