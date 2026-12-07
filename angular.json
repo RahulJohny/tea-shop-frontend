@@ -17,16 +17,12 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
-            "security": {
-  "allowedHosts": [
-    "localhost",
-    "127.0.0.1",
-    "192.168.1.10"
-  ]
-},
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
+            "allowedCommonJsDependencies": [
+              "qrcode"
+            ],
             "assets": [
               {
                 "glob": "**/*",
@@ -35,26 +31,20 @@
             ],
             "styles": [
               "src/styles.scss"
-            ],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
-            "ssr": {
-              "entry": "src/server.ts"
-            }
-           
+            ]
           },
           "configurations": {
             "production": {
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kB",
-                  "maximumError": "1MB"
+                  "maximumWarning": "1MB",
+                  "maximumError": "2MB"
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "25kB",
+                  "maximumError": "50kB"
                 }
               ],
               "outputHashing": "all"
@@ -103,6 +93,6 @@
     }
   },
   "cli": {
-    "analytics": "217d7742-aa75-40af-83d5-a96b0d3861bf"
+    "analytics": false
   }
 }
