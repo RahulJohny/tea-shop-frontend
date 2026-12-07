@@ -31,19 +31,17 @@ export class QrCode implements OnInit {
 
   ngOnInit(): void {
 
-    if (isPlatformBrowser(this.platformId)) {
-
-    const baseUrl = 'http://192.168.1.10:4200';
-
-this.adminUrl = `${baseUrl}/admin/login`;
-
-this.customerUrl = `${baseUrl}/`;
-
-this.generateQRCode();
-
-    }
-
+  if (!isPlatformBrowser(this.platformId)) {
+    return;
   }
+
+  const baseUrl = window.location.origin;
+
+  this.adminUrl = `${baseUrl}/admin/login`;
+  this.customerUrl = `${baseUrl}/`;
+
+  this.generateQRCode();
+}
 
   async generateQRCode(): Promise<void> {
 
