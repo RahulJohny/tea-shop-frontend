@@ -50,7 +50,11 @@ export const routes: Routes = [
     // canActivate: [adminGuard]  
   },
 
-  {
+// {
+//   path: 'admin/login',
+//   component: Login
+// },
+{
   path: 'admin/qr-code',
   component: QrCode,
   canActivate: [adminGuard]
