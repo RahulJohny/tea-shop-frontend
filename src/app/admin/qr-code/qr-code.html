@@ -1,0 +1,137 @@
+<div class="qr-page">
+
+  <div class="page-heading">
+
+    <h1>QR Code Management</h1>
+
+    <p>
+      Generate and download your Tea Shop QR codes.
+    </p>
+
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error-message">
+      {{ errorMessage() }}
+    </p>
+  }
+
+  <div class="qr-grid">
+
+    <!-- Admin QR Code -->
+
+    <div class="qr-card">
+
+      <div class="card-icon admin-icon">
+
+        <span class="material-icons">
+          admin_panel_settings
+        </span>
+
+      </div>
+
+      <h2>Admin QR Code</h2>
+
+      <p>
+        Scan to access the admin login page.
+      </p>
+
+      <div class="qr-image">
+
+        @if (adminQR()) {
+
+          <img
+            [src]="adminQR()"
+            alt="Admin Login QR Code">
+
+        }
+
+      </div>
+
+      <div class="access-status private">
+
+        <span class="material-icons">lock</span>
+
+        Admin Access Only
+
+      </div>
+
+      <div class="qr-url">
+        {{ adminUrl }}
+      </div>
+
+      <button
+        class="download-btn"
+        [disabled]="!adminQR()"
+        (click)="downloadQR('admin')">
+
+        <span class="material-icons">
+          download
+        </span>
+
+        Download Admin QR
+
+      </button>
+
+    </div>
+
+    <!-- Customer QR Code -->
+
+    <div class="qr-card">
+
+      <div class="card-icon customer-icon">
+
+        <span class="material-icons">
+          restaurant_menu
+        </span>
+
+      </div>
+
+      <h2>Customer QR Code</h2>
+
+      <p>
+        Scan to view our menu and daily offers.
+      </p>
+
+      <div class="qr-image">
+
+        @if (customerQR()) {
+
+          <img
+            [src]="customerQR()"
+            alt="Customer Menu QR Code">
+
+        }
+
+      </div>
+
+      <div class="access-status public">
+
+        <span class="material-icons">public</span>
+
+        Public Access
+
+      </div>
+
+      <div class="qr-url">
+        {{ customerUrl }}
+      </div>
+
+      <button
+        class="download-btn"
+        [disabled]="!customerQR()"
+        (click)="downloadQR('customer')">
+
+        <span class="material-icons">
+          download
+        </span>
+
+        Download Customer QR
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

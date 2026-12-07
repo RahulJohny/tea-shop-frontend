@@ -1,0 +1,1556 @@
+<div class="products-page">
+
+  <!-- Header -->
+
+  <header class="page-header">
+
+    <div class="brand">
+
+      <div class="brand-icon">
+        <span class="material-icons">coffee</span>
+      </div>
+
+      <div>
+        <h2>Tea Shop</h2>
+        <p>Product Management</p>
+      </div>
+
+    </div>
+
+    <a routerLink="/admin/dashboard" class="back-btn">
+
+      <span class="material-icons">
+        dashboard
+      </span>
+
+      Dashboard
+
+    </a>
+
+  </header>
+
+  <main class="page-content">
+
+    <!-- Page Heading -->
+
+    <section class="page-heading">
+
+      <div>
+
+        <span class="eyebrow">
+          MENU MANAGEMENT
+        </span>
+
+        <h1>Manage Products</h1>
+
+        <p>
+          Manage your product images and browse menu items.
+        </p>
+
+      </div>
+
+      <div class="total-card">
+
+        <div class="total-icon">
+
+          <span class="material-icons">
+            inventory_2
+          </span>
+
+        </div>
+
+        <div>
+          <p>Total Products</p>
+          <h2>{{ totalProducts() }}</h2>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Category Section -->
+
+    <section class="category-section">
+
+    <div class="section-title">
+
+  <h3>
+
+    <span class="material-icons">
+      category
+    </span>
+
+    Categories
+
+  </h3>
+
+  <div class="category-actions">
+
+    <span class="category-total">
+
+      {{ categories().length }} Categories
+
+    </span>
+
+    <button
+      type="button"
+      class="add-category-btn"
+      (click)="openCategoryModal()">
+
+      <span class="material-icons">
+        add_circle_outline
+      </span>
+
+      Add Category
+
+    </button>
+
+  </div>
+
+</div>
+
+      @if (categoriesLoading()) {
+
+        <div class="category-loading">
+
+          @for (item of [1,2,3,4,5,6]; track item) {
+            <div class="skeleton-category"></div>
+          }
+
+        </div>
+
+      } @else {
+
+        <div class="categories">
+
+          <button
+            class="category-btn"
+            [class.active]="selectedCategory() === 0"
+            (click)="selectCategory(0)">
+
+            <span class="material-icons">apps</span>
+
+            All Items
+
+            <span class="count">
+              {{ totalProducts() }}
+            </span>
+
+          </button>
+
+          @for (category of categories(); track category.id) {
+
+  <div
+    class="category-item"
+    [class.active-category]="
+      selectedCategory() === +category.id
+    ">
+
+    <!-- Category Selection -->
+
+    <button
+      type="button"
+      class="category-select-btn"
+      (click)="selectCategory(+category.id)">
+
+      <span class="category-name">
+
+        {{ category.name }}
+
+      </span>
+
+      <span class="category-count">
+
+        {{ getCategoryProductCount(category.id) }}
+
+      </span>
+
+    </button>
+
+    <!-- Remove Category Cross Icon -->
+
+    <button
+      type="button"
+      class="category-remove-btn"
+      [attr.aria-label]="'Remove ' + category.name"
+      title="Remove Category"
+      (click)="openRemoveCategoryModal($event, category)">
+
+      <span class="material-icons">
+        close
+      </span>
+
+    </button>
+
+  </div>
+
+}
+
+        </div>
+
+        @if (categoryError()) {
+
+          <p class="error-text">
+            {{ categoryError() }}
+          </p>
+
+          <button
+            class="reset-btn"
+            (click)="getCategories()">
+            Retry Categories
+          </button>
+
+        }
+
+      }
+
+      @if (showCategoryModal()) {
+
+  <div class="product-modal-overlay">
+
+    <div
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Add New Category">
+
+      <!-- Modal Header -->
+
+      <div class="modal-header">
+
+        <div class="modal-title">
+
+          <div class="modal-icon category-modal-icon">
+
+            <span class="material-icons">
+              create_new_folder
+            </span>
+
+          </div>
+
+          <div>
+
+            <h2>Add New Category</h2>
+
+            <p>Create a new product category</p>
+
+          </div>
+
+        </div>
+
+        <button
+          class="close-btn"
+          aria-label="Close popup"
+          [disabled]="savingCategory()"
+          (click)="closeCategoryModal()">
+
+          <span class="material-icons">
+            close
+          </span>
+
+        </button>
+
+      </div>
+
+      <!-- Modal Body -->
+
+      <div class="modal-body">
+
+        <div class="category-information">
+
+          <span class="material-icons">
+            info_outline
+          </span>
+
+          <p>
+            Create a category to organize your menu
+            products.
+          </p>
+
+        </div>
+
+        <div class="form-group">
+
+          <label for="categoryName">
+            Category Name
+          </label>
+
+          <input
+            id="categoryName"
+            type="text"
+            [(ngModel)]="categoryName"
+            maxlength="100"
+            placeholder="Example: Ice Cream"
+            [disabled]="savingCategory()"
+            (keydown.enter)="saveCategory()">
+
+          <span class="character-count">
+
+            {{ categoryName.length }}/100
+
+          </span>
+
+        </div>
+
+        @if (categoryModalError()) {
+
+          <p class="modal-error">
+
+            {{ categoryModalError() }}
+
+          </p>
+
+        }
+
+      </div>
+
+      <!-- Modal Footer -->
+
+      <div class="modal-footer">
+
+        <button
+          class="cancel-btn"
+          [disabled]="savingCategory()"
+          (click)="closeCategoryModal()">
+
+          Cancel
+
+        </button>
+
+        <button
+          class="save-btn"
+          [disabled]="savingCategory() || !categoryName.trim()"
+          (click)="saveCategory()">
+
+          <span class="material-icons">
+            add
+          </span>
+
+          {{
+            savingCategory()
+              ? 'Saving...'
+              : 'Add Category'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+@if (showRemoveCategoryModal()) {
+
+  <div class="product-modal-overlay">
+
+    <div
+      class="product-modal remove-category-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Remove Category">
+
+      <!-- Close Button -->
+
+      <div class="remove-modal-top">
+
+        <button
+          type="button"
+          class="close-btn"
+          aria-label="Close popup"
+          [disabled]="removingCategory()"
+          (click)="closeRemoveCategoryModal()">
+
+          <span class="material-icons">
+            close
+          </span>
+
+        </button>
+
+      </div>
+
+      <!-- Confirmation Content -->
+
+      <div class="remove-category-content">
+
+        <div class="remove-category-icon">
+
+          <span class="material-icons">
+            delete_outline
+          </span>
+
+        </div>
+
+        <h2>Remove Category?</h2>
+
+        <p>
+
+          Are you sure you want to remove
+
+          <strong>
+            {{ selectedRemoveCategory()?.name }}
+          </strong>
+
+          category?
+
+        </p>
+
+        <!-- Product Count -->
+
+        <div class="remove-category-warning">
+
+          <span class="material-icons">
+            info_outline
+          </span>
+
+          <div>
+
+            <strong>
+
+              {{ getRemoveCategoryProductCount() }}
+              Products
+
+            </strong>
+
+            <p>
+
+              This category and its products will be
+              hidden from the customer menu.
+              No data will be permanently deleted.
+
+            </p>
+
+          </div>
+
+        </div>
+
+        @if (removeCategoryError()) {
+
+          <p class="modal-error">
+
+            {{ removeCategoryError() }}
+
+          </p>
+
+        }
+
+      </div>
+
+      <!-- Footer Buttons -->
+
+      <div class="remove-category-footer">
+
+        <button
+          type="button"
+          class="cancel-btn"
+          [disabled]="removingCategory()"
+          (click)="closeRemoveCategoryModal()">
+
+          Cancel
+
+        </button>
+
+        <button
+          type="button"
+          class="confirm-remove-btn"
+          [disabled]="removingCategory()"
+          (click)="confirmRemoveCategory()">
+
+          <span class="material-icons">
+            delete_outline
+          </span>
+
+          {{
+            removingCategory()
+              ? 'Removing...'
+              : 'Yes, Remove'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+
+
+    </section>
+    <!-- Add Product Section -->
+
+<section class="add-product-section">
+
+  <div class="add-product-heading">
+
+    <div class="add-product-icon">
+
+      <span class="material-icons">
+        inventory_2
+      </span>
+
+    </div>
+
+    <div>
+
+      <h3>Product Management</h3>
+
+      <p>
+        Add new products to your menu categories.
+      </p>
+
+    </div>
+
+  </div>
+
+  <button
+    type="button"
+    class="add-product-btn"
+    (click)="openAddProductModal()">
+
+    <span class="material-icons">
+      add_circle_outline
+    </span>
+
+    Add Product
+
+  </button>
+
+</section>  
+@if (showAddProductModal()) {
+
+  <div class="product-modal-overlay">
+
+    <div
+      class="product-modal add-product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Add New Product">
+
+      <!-- Header -->
+
+      <div class="modal-header">
+
+        <div class="modal-title">
+
+          <div class="modal-icon category-modal-icon">
+
+            <span class="material-icons">
+              add_business
+            </span>
+
+          </div>
+
+          <div>
+
+            <h2>Add New Product</h2>
+
+            <p>Create a new menu item</p>
+
+          </div>
+
+        </div>
+
+        <button
+          class="close-btn"
+          aria-label="Close popup"
+          [disabled]="savingNewProduct()"
+          (click)="closeAddProductModal()">
+
+          <span class="material-icons">
+            close
+          </span>
+
+        </button>
+
+      </div>
+
+      <!-- Body -->
+
+      <div class="modal-body">
+
+        <!-- Category Dropdown -->
+
+        <div class="form-group">
+
+          <label for="newCategory">
+            Product Category *
+          </label>
+
+          <select
+            id="newCategory"
+            [(ngModel)]="newProduct.category_id"
+            [disabled]="savingNewProduct()">
+
+            <option [ngValue]="0" disabled>
+              Select Category
+            </option>
+
+            @for (category of categories(); track category.id) {
+
+              <option [ngValue]="+category.id">
+
+                {{ category.name }}
+
+              </option>
+
+            }
+
+          </select>
+
+        </div>
+
+        <!-- Product Name -->
+
+        <div class="form-group">
+
+          <label for="newProductName">
+            Product Name *
+          </label>
+
+          <input
+            id="newProductName"
+            type="text"
+            [(ngModel)]="newProduct.name"
+            maxlength="150"
+            placeholder="Example: Vanilla Ice Cream"
+            [disabled]="savingNewProduct()">
+
+        </div>
+
+        <!-- Product Price -->
+
+        <div class="form-group">
+
+          <label for="newProductPrice">
+            Product Price *
+          </label>
+
+          <div class="price-input">
+
+            <span class="currency-symbol">
+              ₹
+            </span>
+
+            <input
+              id="newProductPrice"
+              type="number"
+              [(ngModel)]="newProduct.price"
+              min="0.01"
+              max="99999999.99"
+              step="0.01"
+              placeholder="Enter price"
+              [disabled]="savingNewProduct()">
+
+          </div>
+
+        </div>
+
+        <!-- Description -->
+
+        <div class="form-group">
+
+          <label for="newDescription">
+            Product Description
+          </label>
+
+          <textarea
+            id="newDescription"
+            rows="3"
+            [(ngModel)]="newProduct.description"
+            placeholder="Enter product description"
+            [disabled]="savingNewProduct()">
+          </textarea>
+
+        </div>
+
+        <!-- Product Image -->
+
+        <div class="form-group">
+
+          <label>Product Image</label>
+
+          @if (newProductImagePreview()) {
+
+            <div class="new-image-preview">
+
+              <img
+                [src]="newProductImagePreview()"
+                alt="Product preview">
+
+              <button
+                type="button"
+                class="remove-image-btn"
+                aria-label="Remove image"
+                [disabled]="savingNewProduct()"
+                (click)="removeNewProductImage()">
+
+                <span class="material-icons">
+                  close
+                </span>
+
+              </button>
+
+            </div>
+
+          } @else {
+
+            <label class="image-upload-area">
+
+              <span class="material-icons">
+                cloud_upload
+              </span>
+
+              <strong>Choose Product Image</strong>
+
+              <small>
+                JPG, PNG, WEBP — Maximum 5 MB
+              </small>
+
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                [disabled]="savingNewProduct()"
+                (change)="onNewProductImageSelected($event)">
+
+            </label>
+
+          }
+
+        </div>
+
+        <!-- Active / Inactive -->
+
+        <label class="availability-option">
+
+          <input
+            type="checkbox"
+            [(ngModel)]="newProduct.is_available"
+            [disabled]="savingNewProduct()">
+
+          <div>
+
+            <strong>
+
+              {{
+                newProduct.is_available
+                  ? 'Active Product'
+                  : 'Inactive Product'
+              }}
+
+            </strong>
+
+            <p>
+              Show this product in the customer menu.
+            </p>
+
+          </div>
+
+        </label>
+
+        <!-- Error Message -->
+
+        @if (addProductError()) {
+
+          <p class="modal-error">
+
+            {{ addProductError() }}
+
+          </p>
+
+        }
+
+      </div>
+
+      <!-- Footer -->
+
+      <div class="modal-footer">
+
+        <button
+          class="cancel-btn"
+          [disabled]="savingNewProduct()"
+          (click)="closeAddProductModal()">
+
+          Cancel
+
+        </button>
+
+        <button
+          class="save-btn"
+          [disabled]="savingNewProduct()"
+          (click)="saveNewProduct()">
+
+          <span class="material-icons">
+            add_circle_outline
+          </span>
+
+          {{
+            savingNewProduct()
+              ? 'Saving Product...'
+              : 'Add Product'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+    <!-- Upload Notification -->
+
+    @if (uploadMessage()) {
+
+      <div
+        class="notification"
+        [class.error]="uploadError()"
+        role="status">
+
+        <span class="material-icons">
+
+          {{ uploadError() ? 'error' : 'check_circle' }}
+
+        </span>
+
+        {{ uploadMessage() }}
+
+        <button
+          aria-label="Close notification"
+          (click)="uploadMessage.set('')">
+
+          <span class="material-icons">close</span>
+
+        </button>
+
+      </div>
+
+    }
+
+    <!-- Product Table -->
+
+    <section class="table-section">
+
+      <div class="table-toolbar">
+
+        <div>
+
+          <h2>{{ selectedCategoryName() }}</h2>
+
+          <p>
+            Showing {{ filteredProducts().length }}
+            of {{ totalProducts() }} products
+          </p>
+
+        </div>
+
+        <div class="toolbar-actions">
+
+          <div class="search-box">
+
+            <span class="material-icons">search</span>
+
+            <input
+              type="text"
+              placeholder="Search products..."
+              aria-label="Search products"
+              [value]="searchText()"
+              (input)="onSearch($event)">
+
+          </div>
+
+          <button
+            class="reset-btn"
+            (click)="resetFilters()">
+
+            <span class="material-icons">
+              restart_alt
+            </span>
+
+            Reset
+
+          </button>
+
+        </div>
+
+      </div>
+
+      @if (loading()) {
+
+        <div class="loading-state">
+
+          <div class="spinner"></div>
+
+          <h3>Loading Products</h3>
+
+          <p>Please wait...</p>
+
+        </div>
+
+      } @else if (errorMessage()) {
+
+        <div class="empty-state">
+
+          <span class="material-icons">
+            error_outline
+          </span>
+
+          <h3>{{ errorMessage() }}</h3>
+
+          <button
+            class="reset-btn"
+            (click)="getProducts()">
+
+            Try Again
+
+          </button>
+
+        </div>
+
+      } @else {
+
+        <div class="table-responsive">
+
+          <table class="product-table">
+
+          <thead>
+
+  <tr>
+    <th>ID</th>
+    <th>Product Image</th>
+    <th>Product Name</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>Upload Image</th>
+    <th>Status</th>
+    <th>Actions</th>
+  </tr>
+
+</thead>
+
+            <tbody>
+
+              @for (item of paginatedProducts(); track item.id) {
+
+                <tr>
+
+                  <td>
+
+                    <span class="product-id">
+                      #{{ item.id }}
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    @if (item.image_url) {
+
+                      <img
+                        [src]="getImageUrl(item.image_url)"
+                        [alt]="item.name"
+                        class="product-image"
+                        loading="lazy">
+
+                    } @else {
+
+                      <div class="no-image">
+
+                        <span class="material-icons">
+                          image_not_supported
+                        </span>
+
+                      </div>
+
+                    }
+
+                  </td>
+
+                  <td>
+
+                    <div class="product-name">
+
+                      {{ item.name }}
+
+                    </div>
+
+                  </td>
+
+                  <td>
+
+                    <span class="category-badge">
+
+                      {{ getCategoryName(item.category_id) }}
+
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    <span class="product-price">
+
+                      ₹{{ item.price | number:'1.2-2' }}
+
+                    </span>
+
+                  </td>
+
+                  <td>
+
+                    <label
+                      class="upload-btn"
+                      [class.uploading]="uploadingId() !== null">
+
+                      <span class="material-icons">
+
+                        {{
+                          uploadingId() === item.id
+                          ? 'hourglass_top'
+                          : 'cloud_upload'
+                        }}
+
+                      </span>
+
+                      {{
+                        uploadingId() === item.id
+                        ? 'Uploading...'
+                        : 'Upload Image'
+                      }}
+
+                      <input
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        [disabled]="uploadingId() !== null"
+                        (change)="onImageSelected($event, item.id)">
+
+                    </label>
+
+                  </td>
+                  <td>
+
+  <span
+    class="status-badge"
+    [class.active-status]="+item.is_available === 1"
+    [class.inactive-status]="+item.is_available !== 1">
+
+    <span class="status-dot"></span>
+
+    {{
+      +item.is_available === 1
+        ? 'Active'
+        : 'Inactive'
+    }}
+
+  </span>
+
+</td>
+
+<!-- Edit and Delete Actions -->
+
+<td>
+
+  <div class="action-buttons">
+
+    <button
+      type="button"
+      class="edit-btn"
+      title="Edit Product"
+      aria-label="Edit product"
+      (click)="openEditModal(item)">
+
+      <span class="material-icons">
+        edit
+      </span>
+
+    </button>
+
+    <button
+      type="button"
+      class="delete-btn"
+      title="Change Product Status"
+      aria-label="Change product status"
+      (click)="openStatusModal(item)">
+
+      <span class="material-icons">
+        delete_outline
+      </span>
+
+    </button>
+
+  </div>
+
+</td>
+
+                </tr>
+
+              } @empty {
+
+                <tr>
+
+                  <td colspan="6">
+
+                    <div class="empty-state">
+
+                      <span class="material-icons">
+                        inventory_2
+                      </span>
+
+                      <h3>No Products Found</h3>
+
+                      <p>
+                        Try another category or search keyword.
+                      </p>
+
+                      <button
+                        class="reset-btn"
+                        (click)="resetFilters()">
+
+                        View All Products
+
+                      </button>
+
+                    </div>
+
+                  </td>
+
+                </tr>
+
+              }
+
+            </tbody>
+
+          </table>
+
+        </div>
+  @if (filteredProducts().length > 0) {
+
+          <div class="pagination-container">
+
+            <div class="pagination-info">
+
+              Showing
+              <strong>{{ startRecord() }}</strong>
+              to
+              <strong>{{ endRecord() }}</strong>
+              of
+              <strong>{{ filteredProducts().length }}</strong>
+              products
+
+            </div>
+
+            <div class="pagination-controls">
+
+              <!-- Previous Button -->
+
+              <button
+                class="pagination-btn navigation-btn"
+                [disabled]="currentPage() === 1"
+                (click)="previousPage()">
+
+                <span class="material-icons">
+                  chevron_left
+                </span>
+
+                Previous
+
+              </button>
+
+              <!-- Page Numbers -->
+
+              <div class="page-numbers">
+
+                @for (page of pageNumbers(); track page) {
+
+                  <button
+                    class="pagination-btn page-btn"
+                    [class.active]="currentPage() === page"
+                    (click)="goToPage(page)">
+
+                    {{ page }}
+
+                  </button>
+
+                }
+
+              </div>
+
+              <!-- Next Button -->
+
+              <button
+                class="pagination-btn navigation-btn"
+                [disabled]="currentPage() === totalPages()"
+                (click)="nextPage()">
+
+                Next
+
+                <span class="material-icons">
+                  chevron_right
+                </span>
+
+              </button>
+
+            </div>
+
+          </div>
+
+        }
+
+        
+
+        <!-- Pagination End -->
+
+      
+      }
+
+
+      @if (showEditModal()) {
+
+  <div class="product-modal-overlay">
+
+    <div
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Edit Product">
+
+      <div class="modal-header">
+
+        <div class="modal-title">
+
+          <div class="modal-icon edit-icon">
+
+            <span class="material-icons">
+              edit
+            </span>
+
+          </div>
+
+          <div>
+            <h2>Edit Product</h2>
+            <p>Update your product information</p>
+          </div>
+
+        </div>
+
+        <button
+          class="close-btn"
+          aria-label="Close popup"
+          [disabled]="savingProduct()"
+          (click)="closeProductModal()">
+
+          <span class="material-icons">
+            close
+          </span>
+
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="product-preview">
+
+          @if (selectedProduct()?.image_url) {
+
+            <img
+              [src]="getImageUrl(
+                selectedProduct().image_url
+              )"
+              [alt]="selectedProduct()?.name">
+
+          } @else {
+
+            <div class="preview-placeholder">
+
+              <span class="material-icons">
+                image
+              </span>
+
+            </div>
+
+          }
+
+          <div>
+
+            <h3>{{ selectedProduct()?.name }}</h3>
+
+            <p>
+              Product ID: #{{ selectedProduct()?.id }}
+            </p>
+
+          </div>
+
+        </div>
+
+        <!-- Product Name -->
+
+<div class="form-group">
+
+  <label for="editProductName">
+    Product Name
+  </label>
+
+  <input
+    id="editProductName"
+    type="text"
+    [(ngModel)]="editProductName"
+    maxlength="150"
+    placeholder="Enter product name">
+
+</div>
+
+<!-- Product Price -->
+
+<div class="form-group">
+
+  <label for="editProductPrice">
+    Product Price
+  </label>
+
+  <div class="price-input">
+
+    <span class="currency-symbol">₹</span>
+
+    <input
+      id="editProductPrice"
+      type="number"
+      [(ngModel)]="editProductPrice"
+      min="0.01"
+      max="99999999.99"
+      step="0.01"
+      placeholder="Enter product price">
+
+  </div>
+
+</div>
+
+        @if (modalError()) {
+
+          <p class="modal-error">
+            {{ modalError() }}
+          </p>
+
+        }
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          class="cancel-btn"
+          [disabled]="savingProduct()"
+          (click)="closeProductModal()">
+
+          Cancel
+
+        </button>
+
+        <button
+  class="save-btn"
+  [disabled]="
+    savingProduct() ||
+    !editProductName.trim() ||
+    !editProductPrice ||
+    editProductPrice <= 0 ||
+    editProductPrice > 99999999.99
+  "
+  (click)="saveProductName()">
+
+  <span class="material-icons">
+    save
+  </span>
+
+  {{
+    savingProduct()
+      ? 'Saving...'
+      : 'Save Changes'
+  }}
+
+</button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+@if (showStatusModal()) {
+
+  <div class="product-modal-overlay">
+
+    <div
+      class="product-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Change Product Status">
+
+      <div class="modal-header">
+
+        <div class="modal-title">
+
+          <div class="modal-icon delete-icon">
+
+            <span class="material-icons">
+              published_with_changes
+            </span>
+
+          </div>
+
+          <div>
+
+            <h2>Product Status</h2>
+
+            <p>Manage product availability</p>
+
+          </div>
+
+        </div>
+
+        <button
+          class="close-btn"
+          aria-label="Close popup"
+          [disabled]="savingProduct()"
+          (click)="closeProductModal()">
+
+          <span class="material-icons">
+            close
+          </span>
+
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <h3>{{ selectedProduct()?.name }}</h3>
+
+        <p class="status-description">
+
+          Select the product availability status.
+          Product data will not be permanently deleted.
+
+        </p>
+
+        <!-- Active Option -->
+
+        <label
+          class="status-option active-option"
+          [class.selected]="selectedStatus === 1">
+
+          <input
+            type="radio"
+            name="productStatus"
+            [value]="1"
+            [(ngModel)]="selectedStatus">
+
+          <div class="option-icon">
+
+            <span class="material-icons">
+              check_circle
+            </span>
+
+          </div>
+
+          <div>
+
+            <h4>Active</h4>
+
+            <p>Display this product in customer menu.</p>
+
+          </div>
+
+        </label>
+
+        <!-- Inactive Option -->
+
+        <label
+          class="status-option inactive-option"
+          [class.selected]="selectedStatus === 0">
+
+          <input
+            type="radio"
+            name="productStatus"
+            [value]="0"
+            [(ngModel)]="selectedStatus">
+
+          <div class="option-icon">
+
+            <span class="material-icons">
+              block
+            </span>
+
+          </div>
+
+          <div>
+
+            <h4>Inactive</h4>
+
+            <p>Hide this product from customer menu.</p>
+
+          </div>
+
+        </label>
+
+        @if (modalError()) {
+
+          <p class="modal-error">
+            {{ modalError() }}
+          </p>
+
+        }
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          class="cancel-btn"
+          [disabled]="savingProduct()"
+          (click)="closeProductModal()">
+
+          Cancel
+
+        </button>
+
+        <button
+          class="save-btn"
+          [disabled]="savingProduct()"
+          (click)="saveProductStatus()">
+
+          <span class="material-icons">
+            check
+          </span>
+
+          {{
+            savingProduct()
+              ? 'Updating...'
+              : 'Update Status'
+          }}
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+}
+
+
+
+    </section>
+    
+
+  </main>
+
+</div>

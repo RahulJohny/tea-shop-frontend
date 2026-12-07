@@ -1,0 +1,298 @@
+:host {
+  display: block;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.today-offers {
+  padding: 22px 16px;
+  background: #f8f3eb;
+}
+
+.today-offers h2 {
+  margin: 0 0 18px;
+  color: #493020;
+  font-size: 23px;
+  text-align: center;
+}
+
+/* Offer Tabs */
+
+.offer-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.offer-tabs button {
+  flex: 1;
+  padding: 12px 10px;
+  border: 1px solid #dfcbb4;
+  border-radius: 10px;
+  background: #ead6bc;
+  color: #493020;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.offer-tabs button.active {
+  background: #493020;
+  color: white;
+  border-color: #493020;
+}
+
+.selected-date {
+  color: #967457;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+/* Customer Offer Cards */
+
+.customer-offers {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  padding: 5px 2px 15px;
+  scroll-snap-type: x mandatory;
+}
+
+.customer-offer-card {
+  flex: 0 0 260px;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #eee3d7;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  scroll-snap-align: start;
+}
+
+/* Offer Image */
+
+.offer-image {
+  position: relative;
+  height: 165px;
+  background: #ead6bc;
+}
+
+.offer-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.no-image {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 55px;
+}
+
+.offer-discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 7px 12px;
+  background: #e65100;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 6px;
+}
+
+/* Offer Content */
+
+.offer-content {
+  padding: 15px;
+}
+
+.offer-content h3 {
+  color: #493020;
+  font-size: 18px;
+  margin: 12px 0 8px;
+}
+
+.offer-content p {
+  color: #777;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Offer Status */
+
+.offer-status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.offer-status.available {
+  background: #e8f5e9;
+  color: #218838;
+}
+
+.offer-status.expired {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.offer-status.upcoming {
+  background: #e3f2fd;
+  color: #1565c0;
+}
+
+.combo-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #f5e6d5;
+  color: #493020;
+  font-size: 11px;
+  font-weight: 600;
+  margin: 4px;
+}
+
+/* Combo Products */
+
+.combo-products {
+  padding: 10px;
+  background: #faf6f0;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+
+.combo-product {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  color: #493020;
+  font-size: 12px;
+}
+
+.combo-product:not(:last-child) {
+  border-bottom: 1px solid #ead6bc;
+}
+
+.combo-product img {
+  width: 35px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Price */
+
+.offer-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.offer-price del {
+  color: #999;
+  font-size: 15px;
+}
+
+.offer-price strong {
+  color: #218838;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.saving-amount {
+  color: #218838;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+/* Empty Offers */
+
+.empty-offers {
+  width: 100%;
+  padding: 30px 15px;
+  background: white;
+  border: 1px dashed #dfcbb4;
+  border-radius: 12px;
+  text-align: center;
+  color: #967457;
+}
+
+.empty-icon {
+  font-size: 40px;
+}
+
+.empty-offers h3 {
+  color: #493020;
+  margin: 10px 0;
+}
+
+.empty-offers p {
+  font-size: 13px;
+  color: #888;
+}
+
+/* Scrollbar */
+
+.customer-offers::-webkit-scrollbar {
+  height: 5px;
+}
+
+.customer-offers::-webkit-scrollbar-thumb {
+  background: #c8ac8c;
+  border-radius: 10px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+  .today-offers {
+    padding: 18px 12px;
+  }
+
+  .today-offers h2 {
+    font-size: 20px;
+  }
+
+  .offer-tabs {
+    gap: 6px;
+  }
+
+  .offer-tabs button {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+
+  .customer-offer-card {
+    flex: 0 0 230px;
+  }
+
+  .offer-image {
+    height: 145px;
+  }
+
+  .offer-content {
+    padding: 12px;
+  }
+
+  .offer-content h3 {
+    font-size: 16px;
+  }
+
+}

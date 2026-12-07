@@ -1,0 +1,408 @@
+:host {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.dashboard {
+  min-height: 100vh;
+  background: #faf6ef;
+  color: #493020;
+}
+
+// Header
+
+.dashboard-header {
+  background: #493020;
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  box-shadow: 0 4px 20px rgba(73, 48, 32, 0.12);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #dbc4b1;
+    font-size: 12px;
+  }
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+
+  span {
+    font-size: 28px;
+  }
+}
+
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+
+  &:hover {
+    background: #a44a3f;
+  }
+
+  span {
+    font-size: 19px;
+  }
+}
+
+// Main Content
+
+.dashboard-content {
+  max-width: 1440px;
+  margin: auto;
+  padding: 40px 6%;
+}
+
+// Welcome Section
+
+.welcome-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 45px;
+
+  h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 700;
+    margin: 12px 0;
+    letter-spacing: -1.5px;
+  }
+
+  p {
+    font-size: 14px;
+    color: #8d796a;
+    line-height: 1.7;
+    margin: 0;
+  }
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #a07b5b;
+}
+
+.welcome-icon {
+  width: 95px;
+  height: 95px;
+  border-radius: 30px;
+  background: #eee0ce;
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+
+  span {
+    font-size: 55px;
+    color: #91633e;
+  }
+}
+
+.section-heading {
+  margin-bottom: 22px;
+
+  h2 {
+    font-size: 22px;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 13px;
+    color: #9a8575;
+    margin: 0;
+  }
+}
+
+// Three Cards Per Row
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+// Card Design
+
+.dashboard-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 285px;
+  padding: 28px;
+  border-radius: 26px;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px rgba(73, 48, 32, 0.12);
+
+    .arrow-icon {
+      transform: rotate(10deg);
+      background: var(--card-color);
+      color: white;
+    }
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--card-color);
+    outline-offset: 4px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 25px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    right: -85px;
+    top: -85px;
+    pointer-events: none;
+  }
+}
+
+// Individual Card Colours
+
+.products {
+  --card-color: #815333;
+  background: #f0e0cf;
+  border-color: #e6d1bb;
+}
+
+.offers {
+  --card-color: #48724b;
+  background: #e1eadb;
+  border-color: #cfdec7;
+}
+
+.menu {
+  --card-color: #a57827;
+  background: #f7e7c2;
+  border-color: #ecdaa9;
+}
+
+.card-number {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--card-color);
+  opacity: 0.2;
+}
+
+.card-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--card-color);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
+
+  span {
+    font-size: 32px;
+  }
+}
+
+.card-content {
+  flex: 1;
+
+  h2 {
+    font-size: 25px;
+    margin: 24px 0 10px;
+    color: var(--card-color);
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    color: var(--card-color);
+    opacity: 0.85;
+  }
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+  margin-top: 24px;
+  padding-top: 18px;
+  color: var(--card-color);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.arrow-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  transition: 0.3s;
+
+  span {
+    font-size: 21px;
+  }
+}
+
+// Bottom Banner
+
+.bottom-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  margin-top: 35px;
+  padding: 35px;
+  border-radius: 25px;
+  background: linear-gradient(120deg, #493020, #795237);
+  color: white;
+
+  h2 {
+    font-size: 27px;
+    margin: 12px 0;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #e3cbb8;
+    margin: 0;
+  }
+}
+
+.banner-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #d9b38c;
+}
+
+.banner-icon {
+  font-size: 110px;
+  opacity: 0.18;
+  transform: rotate(-15deg);
+}
+
+footer {
+  text-align: center;
+  padding: 35px 0 0;
+  font-size: 12px;
+  color: #a18b7b;
+}
+
+// Tablet Responsive
+
+@media (max-width: 992px) {
+
+  .dashboard-grid {
+    gap: 15px;
+  }
+
+  .dashboard-card {
+    padding: 20px;
+  }
+
+  .card-content h2 {
+    font-size: 21px;
+  }
+}
+
+// Mobile Responsive
+
+@media (max-width: 768px) {
+
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-content {
+    padding: 28px 5%;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+
+  .banner-icon {
+    font-size: 65px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    min-height: 245px;
+  }
+
+  .dashboard-header {
+    padding: 14px;
+  }
+
+  .brand h2 {
+    font-size: 18px;
+  }
+
+  .logout-btn {
+    padding: 9px 12px;
+  }
+
+  .bottom-banner {
+    padding: 24px;
+  }
+
+  .bottom-banner h2 {
+    font-size: 22px;
+  }
+
+  .banner-icon {
+    display: none;
+  }
+}

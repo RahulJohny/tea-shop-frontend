@@ -17,6 +17,13 @@
         "build": {
           "builder": "@angular/build:application",
           "options": {
+            "security": {
+  "allowedHosts": [
+    "localhost",
+    "127.0.0.1",
+    "192.168.1.10"
+  ]
+},
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
@@ -34,6 +41,7 @@
             "ssr": {
               "entry": "src/server.ts"
             }
+           
           },
           "configurations": {
             "production": {
@@ -86,11 +94,15 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles.scss",
+              "node_modules/ngx-toastr/toastr.css"
             ]
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "217d7742-aa75-40af-83d5-a96b0d3861bf"
   }
 }

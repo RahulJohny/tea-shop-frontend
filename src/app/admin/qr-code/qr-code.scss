@@ -1,0 +1,173 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #faf6ef;
+  font-family: 'Poppins', sans-serif;
+}
+
+.qr-page {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.page-heading {
+  margin-bottom: 35px;
+
+  h1 {
+    color: #493020;
+    font-size: 30px;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: #947e6c;
+    font-size: 14px;
+  }
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.qr-card {
+  background: #ffffff;
+  border: 1px solid #e9dfd2;
+  border-radius: 25px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(73, 48, 32, 0.06);
+
+  h2 {
+    color: #493020;
+    font-size: 23px;
+    margin: 18px 0 8px;
+  }
+
+  p {
+    color: #947e6c;
+    font-size: 13px;
+  }
+}
+
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  border-radius: 20px;
+  margin: auto;
+
+  .material-icons {
+    font-size: 35px;
+  }
+}
+
+.admin-icon {
+  background: #f0e0cf;
+  color: #795237;
+}
+
+.customer-icon {
+  background: #e6f4e9;
+  color: #387044;
+}
+
+.qr-image {
+  max-width: 250px;
+  min-height: 220px;
+  padding: 15px;
+  margin: 25px auto;
+  background: #ffffff;
+  border: 2px dashed #d6c2aa;
+  border-radius: 20px;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.access-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 500;
+
+  .material-icons {
+    font-size: 17px;
+  }
+}
+
+.private {
+  background: #f0e0cf;
+  color: #795237;
+}
+
+.public {
+  background: #e6f4e9;
+  color: #387044;
+}
+
+.qr-url {
+  padding: 14px;
+  margin: 20px 0;
+  background: #faf6ef;
+  border-radius: 10px;
+  color: #795237;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #493020;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s;
+
+  &:hover:not(:disabled) {
+    background: #795237;
+    transform: translateY(-2px);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.error-message {
+  color: #c0392b;
+}
+
+@media (max-width: 650px) {
+
+  .qr-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .qr-card {
+    padding: 20px;
+  }
+
+  .page-heading h1 {
+    font-size: 24px;
+  }
+
+}

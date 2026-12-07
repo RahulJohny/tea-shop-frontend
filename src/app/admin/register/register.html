@@ -1,0 +1,113 @@
+
+<div class="register-container">
+
+  <div class="register-card">
+
+    <div class="register-header">
+      <div class="shop-logo">☕</div>
+
+      <h1>Tea Shop</h1>
+      <h2>Create Admin Account</h2>
+      <p>Register to manage your shop</p>
+    </div>
+
+    <form (ngSubmit)="register()" #registerForm="ngForm">
+
+      <div class="form-group">
+        <label>Username</label>
+
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          placeholder="Enter your username"
+          autocomplete="username"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+
+        <div class="password-container">
+
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+
+          <button
+            type="button"
+            class="password-toggle"
+            (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Confirm Password</label>
+
+        <input
+          type="password"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          placeholder="Confirm your password"
+          autocomplete="new-password"
+          required
+        />
+      </div>
+
+      <!-- <div class="form-group">
+        <label>Registration Key</label>
+
+        <input
+          type="password"
+          name="registrationKey"
+          [(ngModel)]="registrationKey"
+          placeholder="Enter registration key"
+          required
+        />
+      </div> -->
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (successMessage) {
+        <div class="success-message">
+          {{ successMessage }}
+        </div>
+      }
+
+      <button
+        type="submit"
+        class="register-btn"
+        [disabled]="registerForm.invalid || loading">
+
+        {{ loading ? 'Registering...' : 'Create Account' }}
+
+      </button>
+
+    </form>
+
+    <div class="login-link">
+      Already have an account?
+      <a routerLink="/admin/login">Login</a>
+    </div>
+
+    <div class="register-footer">
+      © 2026 Tea Shop · Admin Portal
+    </div>
+
+  </div>
+
+</div>
