@@ -949,28 +949,22 @@
                   </td>
 
                   <td>
+   @if (getImageUrl(selectedProduct()?.image_url); as imageUrl) {
 
-                    @if (item.image_url) {
+    <img
+        [src]="imageUrl"
+        [alt]="selectedProduct()?.name">
 
-                      <img
-                        [src]="getImageUrl(item.image_url)"
-                        [alt]="item.name"
-                        class="product-image"
-                        loading="lazy">
+} @else {
 
-                    } @else {
+    <div class="preview-placeholder">
+        <span class="material-icons">
+            image
+        </span>
+    </div>
 
-                      <div class="no-image">
-
-                        <span class="material-icons">
-                          image_not_supported
-                        </span>
-
-                      </div>
-
-                    }
-
-                  </td>
+}
+</td>
 
                   <td>
 
