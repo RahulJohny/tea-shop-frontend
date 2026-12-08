@@ -97,17 +97,17 @@ getProductsByCategory(categoryId: number) {
 
 uploadProductImage(productId: number, file: File) {
 
-  const formData = new FormData();
+    const formData = new FormData();
 
-  formData.append('image', file);
+    formData.append('image', file);
 
-  return this.http.put<any>(
-    `${this.apiUrl}/products/${productId}/image`,
-    formData,
-    {
-      headers: this.authHeaders()
-    }
-  );
+    return this.http.put<any>(
+        `${this.apiUrl}/products/${productId}/image`,
+        formData,
+        {
+            headers: this.authHeaders()
+        }
+    );
 }
 
 // private authHeaders() {
@@ -119,11 +119,9 @@ uploadProductImage(productId: number, file: File) {
 //   });
 // }
 
-getImageUrl(imageUrl: string | null | undefined): string {
+getImageUrl(imageUrl: string | null): string {
 
-    if (!imageUrl ||
-        imageUrl.includes('undefined') ||
-        imageUrl.includes('null')) {
+    if (!imageUrl) {
         return '';
     }
 
