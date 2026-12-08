@@ -119,16 +119,18 @@ uploadProductImage(productId: number, file: File) {
 //   });
 // }
 
-getImageUrl(imageUrl: string): string {
+getImageUrl(imageUrl: string | null): string {
 
-  if (!imageUrl) return '';
+    if (!imageUrl || imageUrl.includes('/uploads/undefined')) {
+        return 'assets/no-image.png';
+    }
 
-  if (imageUrl.startsWith('http://') ||
-      imageUrl.startsWith('https://')) {
-    return imageUrl;
-  }
+    if (imageUrl.startsWith('http://') ||
+        imageUrl.startsWith('https://')) {
+        return imageUrl;
+    }
 
-  return 'http://localhost:5000' + imageUrl;
+    return `${this.baseUrl}/${imageUrl.replace(/^\/+/, '')}`;
 }
 
 register(data: any) {

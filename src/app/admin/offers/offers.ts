@@ -117,10 +117,18 @@ export class Offers implements OnInit{
 
         console.error(error);
 
-        alert(
-          error.error?.message ||
-          'Unable to load offers'
-        );
+        // alert(
+        //   error.error?.message ||
+        //   'Unable to load offers'
+        // );
+
+        // / );
+
+        setTimeout(() => {
+      this.toast.success(
+        error.error?.message || 'Offer saved successfully'
+      );
+    }, 0);
 
       }
 
@@ -475,7 +483,14 @@ export class Offers implements OnInit{
 
     if (!allowedTypes.includes(file.type)) {
 
-      alert('Please select JPG, PNG or WEBP image');
+      // alert('Please select JPG, PNG or WEBP image');
+     
+
+        setTimeout(() => {
+      this.toast.error(
+       'Please select JPG, PNG or WEBP image'
+      );
+    }, 0);
 
       input.value = '';
 
@@ -485,7 +500,12 @@ export class Offers implements OnInit{
 
     if (file.size > 5 * 1024 * 1024) {
 
-      alert('Maximum image size is 5 MB');
+      // alert('Maximum image size is 5 MB');
+       setTimeout(() => {
+      this.toast.error(
+        'Maximum image size is 5 MB'
+      );
+    }, 0);
 
       input.value = '';
 
@@ -581,7 +601,12 @@ export class Offers implements OnInit{
 
     if (this.selectedProducts.length === 0) {
 
-      alert('Please select a product');
+      // alert('Please select a product');
+       setTimeout(() => {
+      this.toast.error(
+       'Please select a product'
+      );
+    }, 0);
       return;
 
     }
@@ -591,7 +616,12 @@ export class Offers implements OnInit{
       this.selectedProducts.length !== 1
     ) {
 
-      alert('Please select only one product');
+      // alert('Please select only one product');
+       setTimeout(() => {
+      this.toast.error(
+        'Please select only one product'
+      );
+    }, 0);
       return;
 
     }
@@ -601,7 +631,12 @@ export class Offers implements OnInit{
       this.selectedProducts.length < 2
     ) {
 
-      alert('Please select at least two products for combo offer');
+      // alert('Please select at least two products for combo offer');
+       setTimeout(() => {
+      this.toast.error(
+        'Please select at least two products for combo offer'
+      );
+    }, 0);
       return;
 
     }
@@ -610,14 +645,24 @@ export class Offers implements OnInit{
 
     if (!this.offer.offer_name.trim()) {
 
-      alert('Please enter offer name');
+      // alert('Please enter offer name');
+       setTimeout(() => {
+      this.toast.success(
+        'Please enter offer name'
+      );
+    }, 0);
       return;
 
     }
 
     if (this.offer.offer_name.trim().length > 150) {
 
-      alert('Offer name cannot exceed 150 characters');
+      // alert('Offer name cannot exceed 150 characters');
+        setTimeout(() => {
+      this.toast.success(
+        'Offer name cannot exceed 150 characters'
+      );
+    }, 0);
       return;
 
     }
@@ -634,7 +679,12 @@ export class Offers implements OnInit{
       discount > 100
     ) {
 
-      alert('Discount must be between 0.01 and 100');
+      // alert('Discount must be between 0.01 and 100');
+        setTimeout(() => {
+      this.toast.error(
+        'Offer name cannot exceed 150 characters'
+      );
+    }, 0);
       return;
 
     }
@@ -646,7 +696,12 @@ export class Offers implements OnInit{
       !this.offer.end_date
     ) {
 
-      alert('Please select offer dates');
+      // alert('Please select offer dates');
+        setTimeout(() => {
+      this.toast.error(
+        'Please select offer dates'
+      );
+    }, 0);
       return;
 
     }
@@ -656,7 +711,12 @@ export class Offers implements OnInit{
       this.offer.start_date
     ) {
 
-      alert('End date cannot be before start date');
+      // alert('End date cannot be before start date');
+        setTimeout(() => {
+      this.toast.error(
+        'End date cannot be before start date'
+      );
+    }, 0);
       return;
 
     }
@@ -794,10 +854,16 @@ export class Offers implements OnInit{
 
       next: (response) => {
 
-        alert(
-          response.message ||
-          'Offer deleted successfully'
-        );
+        // alert(
+        //   response.message ||
+        //   'Offer deleted successfully'
+        // );
+
+        setTimeout(() => {
+      this.toast.success(
+        response.message || 'Offer deleted successfully'
+      );
+    }, 0);
 
         this.loadOffers();
 
@@ -807,10 +873,16 @@ export class Offers implements OnInit{
 
         console.error(error);
 
-        alert(
-          error.error?.message ||
-          'Unable to delete offer'
-        );
+        // alert(
+        //   error.error?.message ||
+        //   'Unable to delete offer'
+        // );
+
+        setTimeout(() => {
+      this.toast.error(
+        error.error?.message || 'Offer saved successfully'
+      );
+    }, 0);
 
       }
 
