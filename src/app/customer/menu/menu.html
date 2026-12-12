@@ -3,7 +3,6 @@
   <h2>☕ Tea Shop</h2>
   <a routerLink="/admin/login">Admin</a>
 </header>
-
 <section class="hero">
   <h1>Welcome to Our Tea Shop</h1>
   <p>Fresh Tea • Coffee • Snacks • Juices</p>
@@ -15,47 +14,64 @@
 <div class="categories">
 
   <button
+    type="button"
     [class.active]="selectedCategory === 0"
-    (click)="selectedCategory = 0">
+    (click)="selectCategory(0)">
     All Items
   </button>
 
   @for (category of categories; track category.id) {
+
     <button
-      [class.active]="selectedCategory === category.id"
-      (click)="selectedCategory = category.id">
+      type="button"
+      [class.active]="selectedCategory === +category.id"
+      (click)="selectCategory(category.id)">
+
       {{ category.name }}
+
     </button>
+
   }
 
 </div>
-
 <!-- Product List -->
 <section class="menu-list">
 
   @for (item of filteredProducts; track item.id) {
 
-  <div class="product-card">
+    <div class="product-card">
 
-    @if (item.image_url) {
-      <img
-        [src]="getImageUrl(item.image_url)"
-        [alt]="item.name"
-        loading="lazy"
-      >
-    } @else {
-      <div class="no-image">☕</div>
-    }
+      @if (item.image_url) {
 
-    <div class="product-details">
-      <h3>{{ item.name }}</h3>
-      <p>{{ item.description }}</p>
-      <strong>₹{{ item.price }}</strong>
+        <img
+          [src]="getImageUrl(item.image_url)"
+          [alt]="item.name"
+          loading="lazy">
+
+      } @else {
+
+        <div class="no-image">☕</div>
+
+      }
+
+      <div class="product-details">
+
+        <h3>{{ item.name }}</h3>
+
+        <p>{{ item.description }}</p>
+
+        <strong>₹{{ item.price }}</strong>
+
+      </div>
+
     </div>
 
-  </div>
+  } @empty {
 
-}
+    <p class="empty-message">
+      No products available
+    </p>
+      }
 
 </section>
 

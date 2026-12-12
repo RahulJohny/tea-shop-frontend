@@ -37,10 +37,12 @@ export class Offers implements OnInit{
 
   offer: any = this.emptyOffer();
 
-  ngOnInit() {
+ ngOnInit(): void {
+    this.selectedTab = 'Today';
+
     this.loadOffers();
     this.loadProducts();
-  }
+}
 
   // ==============================
   // Date Functions
@@ -79,9 +81,9 @@ export class Offers implements OnInit{
     return this.getDate();
   }
 
-  selectTab(tab: string): void {
-    this.selectedTab = tab;
-  }
+  // selectTab(tab: string): void {
+  //   this.selectedTab = tab;
+  // }
 
   // ==============================
   // Default Offer Object
@@ -109,52 +111,64 @@ export class Offers implements OnInit{
 
     this.teaService.getAdminOffers().subscribe({
 
-      next: (data: any[]) => {
-        this.offers = data;
-      },
+        next: (data: any[]) => {
 
-      error: (error) => {
+            this.offers = data || [];
 
-        console.error(error);
+            // Refresh UI automatically
+            this.cdr.detectChanges();
 
-        // alert(
-        //   error.error?.message ||
-        //   'Unable to load offers'
-        // );
+        },
 
-        // / );
+        error: (error) => {
 
-        setTimeout(() => {
-      this.toast.success(
-        error.error?.message || 'Offer saved successfully'
-      );
-    }, 0);
+            console.error('Offer Error:', error);
 
-      }
+            this.offers = [];
+
+            this.toast.error(
+                error.error?.message ||
+                'Unable to load offers'
+            );
+
+            this.cdr.detectChanges();
+
+        }
 
     });
 
-  }
+}
 
   // ==============================
   // Load Products
   // ==============================
 
-  loadProducts(): void {
+ loadProducts(): void {
 
     this.teaService.getProducts().subscribe({
 
-      next: (data: any[]) => {
-        this.products = data;
-      },
+        next: (data: any[]) => {
 
-      error: (error) => {
-        console.error(error);
-      }
+            this.products = data || [];
+
+            // Refresh UI automatically
+            this.cdr.detectChanges();
+
+        },
+
+        error: (error) => {
+
+            console.error('Product Error:', error);
+
+            this.products = [];
+
+            this.cdr.detectChanges();
+
+        }
 
     });
 
-  }
+}
 
   // ==============================
   // Filter Yesterday, Today,
@@ -231,6 +245,14 @@ export class Offers implements OnInit{
 
   }
 
+  selectTab(tab: string): void {
+
+    this.selectedTab = tab;
+
+    this.cdr.detectChanges();
+
+}
+
   // ==============================
   // Change Offer Type
   // ==============================
@@ -271,6 +293,8 @@ export class Offers implements OnInit{
     this.updateProductPreview();
 
   }
+
+  
 
   // ==============================
   // Select Single / Multiple Product

@@ -1,4 +1,3 @@
-
 <section class="today-offers">
 
   <h2>🔥 Special Offers</h2>
@@ -35,7 +34,9 @@
   @if (loading) {
 
     <div class="empty-offers">
+
       Loading offers...
+
     </div>
 
   } @else {
@@ -50,22 +51,25 @@
 
           <div class="offer-image">
 
-            @if (item.display_image || item.image_url) {
+            @if (getOfferImage(item); as imageUrl) {
 
               <img
-                [src]="getImageUrl(
-                  item.display_image || item.image_url
-                )"
-                [alt]="item.offer_name"
-                loading="lazy">
+                [src]="imageUrl"
+                [alt]="item.offer_name || 'Special Offer'"
+                loading="eager"
+                (error)="onImageError($event)">
 
             } @else {
 
               <div class="no-image">
+
                 ☕
+
               </div>
 
             }
+
+            <!-- Discount Badge -->
 
             <span class="offer-discount">
 
@@ -75,6 +79,8 @@
             </span>
 
           </div>
+
+          <!-- Offer Content -->
 
           <div class="offer-content">
 
@@ -95,7 +101,9 @@
             @if (item.offer_type === 'COMBO') {
 
               <span class="combo-badge">
+
                 Combo Offer
+
               </span>
 
             }
@@ -103,10 +111,18 @@
             <!-- Offer Name -->
 
             <h3>
+
               {{ item.offer_name || item.product_name }}
+
             </h3>
 
-            <p>{{ item.offer_description }}</p>
+            <!-- Offer Description -->
+
+            <p>
+
+              {{ item.offer_description }}
+
+            </p>
 
             <!-- Combo Products -->
 
@@ -114,22 +130,36 @@
 
               <div class="combo-products">
 
-                @for (product of item.products || [];
-                      track product.product_id) {
+                @for (
+                  product of item.products || [];
+                  track product.product_id
+                ) {
 
                   <div class="combo-product">
 
-                    @if (product.image_url) {
+                    @if (
+                      getImageUrl(product.image_url) &&
+                      !failedImages.has(
+                        getImageUrl(product.image_url)
+                      )
+                    ) {
 
                       <img
                         [src]="getImageUrl(product.image_url)"
-                        [alt]="product.name">
+                        [alt]="product.name"
+                        loading="eager"
+                        (error)="onImageError($event)">
+
+                    } @else {
+
+                      <span>☕</span>
 
                     }
 
                     <span>
 
                       {{ product.name }}
+
                       × {{ product.quantity }}
 
                     </span>
@@ -147,11 +177,15 @@
             <div class="offer-price">
 
               <del>
+
                 ₹{{ item.original_price | number:'1.2-2' }}
+
               </del>
 
               <strong>
+
                 ₹{{ item.offer_price | number:'1.2-2' }}
+
               </strong>
 
             </div>
@@ -175,11 +209,23 @@
 
         <div class="empty-offers">
 
-          <div class="empty-icon">🏷️</div>
+          <div class="empty-icon">
 
-          <h3>No {{ selectedTab }} Offers</h3>
+            🏷️
 
-          <p>Check out our regular menu.</p>
+          </div>
+
+          <h3>
+
+            No {{ selectedTab }} Offers
+
+          </h3>
+
+          <p>
+
+            Check out our regular menu.
+
+          </p>
 
         </div>
 

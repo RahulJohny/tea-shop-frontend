@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject,  ChangeDetectorRef
+ } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Tea } from '../../services/tea'
 import { Offers } from './../offers/offers';
@@ -16,6 +17,7 @@ export class Menu {
 
  categories: any[] = [];
   products: any[] = [];
+  private cdr = inject(ChangeDetectorRef);
 
   selectedCategory: number = 0;
 
@@ -23,103 +25,94 @@ export class Menu {
   // selectedCategory = 'All';
 
   ngOnInit(): void {
-      this.getCategories();
+
+    this.selectedCategory = 0;
+
+    this.getCategories();
     this.getProducts();
+
   }
 
-    getCategories(): void {
+    // Load Categories
+  getCategories(): void {
+
     this.teaService.getCategories().subscribe({
+
       next: (response: any[]) => {
-        this.categories = response;
+
+        this.categories = response || [];
+
+        this.cdr.detectChanges();
+
       },
+
       error: (error) => {
+
         console.error('Category Error:', error);
+
       }
+
     });
+
   }
 
-   getProducts(): void {
+  getProducts(): void {
+
     this.teaService.getProducts().subscribe({
+
       next: (response: any[]) => {
-        this.products = response;
+
+        this.products = response || [];
+
+        this.cdr.detectChanges();
+
       },
+
       error: (error) => {
+
         console.error('Product Error:', error);
+
       }
+
     });
+
+  }
+ selectCategory(categoryId: number): void {
+
+    this.selectedCategory = Number(categoryId);
+
   }
 
    get filteredProducts(): any[] {
 
+    // Show all products by default
     if (this.selectedCategory === 0) {
+
       return this.products;
+
     }
 
     return this.products.filter(
-      item => Number(item.category_id) ===
-              Number(this.selectedCategory)
+      item =>
+        Number(item.category_id) ===
+        Number(this.selectedCategory)
     );
+
   }
 
-  loadProducts() {
-    this.teaService.getProducts().subscribe({
-      next: data => this.products = data,
-      error: error => console.error(error)
-    });
+   loadProducts(): void {
+
+    this.getProducts();
+
   }
 
-  
-// onImageSelected(event: Event, productId: number): void {
+  // Get Product Image
+  getImageUrl(imageUrl: string): string {
 
-//   const input = event.target as HTMLInputElement;
+    return this.teaService.getImageUrl(imageUrl);
 
-//   const file = input.files?.[0];
+  }
 
-//   if (!file) {
-//     return;
-//   }
-
-//   if (file.size > 5 * 1024 * 1024) {
-//     alert('Image size should be less than 5 MB');
-//     input.value = '';
-//     return;
-//   }
-
-//   this.teaService.uploadProductImage(productId, file)
-//     .subscribe({
-
-//       next: (response) => {
-
-//         const product = this.products.find(
-//           item => item.id === productId
-//         );
-
-//         if (product) {
-//           product.image_url = response.image_url;
-//         }
-
-//         alert('Image uploaded successfully');
-
-//         input.value = '';
-//       },
-
-//       error: (error) => {
-
-//         console.error(error);
-
-//         alert(
-//           error.error?.message || 'Image upload failed'
-//         );
-
-//         input.value = '';
-//       }
-
-//     });
-// }
-
-getImageUrl(imageUrl: string): string {
-  return this.teaService.getImageUrl(imageUrl);
-}
 
 
 

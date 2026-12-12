@@ -1,20 +1,25 @@
+import {
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  inject
+} from '@angular/core';
 
-import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-// import { RouterLink } from '@angular/router';
-import { Tea} from '../../services/tea'
-import { Toast } from '../../services/toast';
+import { Tea } from '../../services/tea';
 
 @Component({
   selector: 'app-offers',
+  standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './offers.html',
   styleUrl: './offers.scss',
 })
 export class Offers implements OnInit {
-  
-   private teaService = inject(Tea);
+
+  private teaService = inject(Tea);
+  private cdr = inject(ChangeDetectorRef);
 
   offers: any[] = [];
 
@@ -24,8 +29,15 @@ export class Offers implements OnInit {
 
   loading = true;
 
+  // Store failed image URLs
+  failedImages = new Set<string>();
+
   ngOnInit(): void {
+
+    this.selectedTab = 'Today';
+
     this.loadOffers();
+
   }
 
   // Load Customer Offers
@@ -38,11 +50,27 @@ export class Offers implements OnInit {
 
       next: (data: any[]) => {
 
+        this.failedImages.clear();
+
         this.offers = Array.isArray(data)
           ? data
           : [];
 
         this.loading = false;
+
+        console.log('All Offers:', this.offers);
+        console.log('Today Offers:', this.filteredOffers);
+
+        console.table(
+          this.filteredOffers.map(item => ({
+            name: item.offer_name,
+            display_image: item.display_image,
+            image_url: item.image_url,
+            final_image: this.getOfferImage(item)
+          }))
+        );
+
+        this.cdr.detectChanges();
 
       },
 
@@ -50,7 +78,10 @@ export class Offers implements OnInit {
 
         console.error('Offer Error:', error);
 
+        this.offers = [];
         this.loading = false;
+
+        this.cdr.detectChanges();
 
       }
 
@@ -58,7 +89,7 @@ export class Offers implements OnInit {
 
   }
 
-  // Get Date in Indian Timezone
+  // Get Indian Date
 
   getDate(offset: number = 0): string {
 
@@ -89,7 +120,7 @@ export class Offers implements OnInit {
 
   }
 
-  // Selected Tab Date
+  // Selected Date
 
   get selectedDate(): string {
 
@@ -105,7 +136,7 @@ export class Offers implements OnInit {
 
   }
 
-  // Change Tab
+  // Select Tab
 
   selectTab(tab: string): void {
 
@@ -113,7 +144,7 @@ export class Offers implements OnInit {
 
   }
 
-  // Filter Offers Based on Selected Date
+  // Filter Offers
 
   get filteredOffers(): any[] {
 
@@ -162,15 +193,94 @@ export class Offers implements OnInit {
 
   }
 
-  // Image URL
+  // Get Image URL
 
   getImageUrl(
     imageUrl: string | null | undefined
   ): string {
 
-    if (!imageUrl) return '';
+    if (typeof imageUrl !== 'string') {
+      return '';
+    }
 
-    return this.teaService.getImageUrl(imageUrl);
+    const url = imageUrl.trim();
+
+    if (
+      !url ||
+      url === 'undefined' ||
+      url === 'null' ||
+      url.includes('/uploads/undefined') ||
+      url.includes('/uploads/null')
+    ) {
+      return '';
+    }
+
+    // Cloudinary Image
+    if (
+      url.startsWith('https://') ||
+      url.startsWith('http://')
+    ) {
+      return url;
+    }
+
+    // Backend Image
+    return this.teaService.getImageUrl(url);
+
+  }
+
+  // Get Offer Image Automatically
+
+  getOfferImage(item: any): string {
+
+    const products = Array.isArray(item.products)
+      ? item.products
+      : [];
+
+    const images = [
+
+      item.display_image,
+
+      item.image_url,
+
+      ...products.map(
+        (product: any) => product.image_url
+      )
+
+    ];
+
+    for (const image of images) {
+
+      const url = this.getImageUrl(image);
+
+      if (url && !this.failedImages.has(url)) {
+
+        return url;
+
+      }
+
+    }
+
+    return '';
+
+  }
+
+  // Handle Broken Image
+
+  onImageError(event: Event): void {
+
+    const image = event.target as HTMLImageElement;
+
+    const failedUrl = image.getAttribute('src') || '';
+
+    console.error('Offer Image Failed:', image.src);
+
+    if (failedUrl) {
+
+      this.failedImages.add(failedUrl);
+
+      this.cdr.markForCheck();
+
+    }
 
   }
 
